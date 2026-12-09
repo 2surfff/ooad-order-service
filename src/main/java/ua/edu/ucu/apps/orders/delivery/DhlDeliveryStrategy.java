@@ -7,6 +7,7 @@ import ua.edu.ucu.apps.orders.order.Item;
 public class DhlDeliveryStrategy implements Delivery {
     @Override
     public String deliver(List<Item> items) {
-        throw new UnsupportedOperationException("TODO");
+        int count = items == null ? 0 : items.size();
+        return "DHL: delivering " + count + " item(s)";
     }
 }

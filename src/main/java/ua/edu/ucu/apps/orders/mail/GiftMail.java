@@ -4,6 +4,8 @@ package ua.edu.ucu.apps.orders.mail;
 public class GiftMail implements MailTemplate {
     @Override
     public Mail create(Client client) {
-        throw new UnsupportedOperationException("TODO");
+        String gift = client.getAge() < 18 ? "chocolates" : "wine";
+        String body = MailTemplate.greeting(client) + "\nWe prepared " + gift + " as a gift for you!";
+        return new Mail(client.getEmail(), "A gift for you", body);
     }
 }
